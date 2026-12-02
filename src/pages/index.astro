@@ -19,6 +19,8 @@ import displayPhoto from '../assets/IMG_3852.png';
 import shelfPhoto from '../assets/IMG_3853.png';
 import rabbitsPhoto from '../assets/IMG_3862.png';
 import collectionPhoto from '../assets/IMG_3863.png';
+import kumaCatalogPhoto from '../assets/products/kuma-catalog.webp';
+import charmyCatalogPhoto from '../assets/products/charmy-catalog.webp';
 import featureTitle from '../assets/titles/feature-geometric.png';
 import featureLocation from '../assets/titles/feature-location.png';
 import catalogTitle from '../assets/titles/catalog.png';
@@ -30,6 +32,11 @@ import ShopHours from '../components/ShopHours.astro';
 import ProductDialog from '../components/ProductDialog.astro';
 import PhotoCarousel from '../components/PhotoCarousel.astro';
 import SocialLinks from '../components/SocialLinks.astro';
+
+const catalogPhotos = new Map([
+  ['kuma', kumaCatalogPhoto],
+  ['charmy', charmyCatalogPhoto],
+]);
 
 const gallery = [
   { image: originalPhoto, alt: '手を広げるピンクのデコちゃんと、リボンをつけたクマちゃん' },
@@ -87,7 +94,7 @@ const description = shop.description;
         src={heroKuma}
         alt="首元にリボンをつけたピンクのクマちゃん"
         widths={[240, 400, 600, 900, 1122]}
-        sizes="(max-aspect-ratio: 1/1) 45vw, 28vw"
+        sizes="(max-aspect-ratio: 1/1) 35vw, 22vw"
         loading="eager"
         data-motion-hero
       />
@@ -120,7 +127,7 @@ const description = shop.description;
                     data-product-open={slug}
                   >
                     <Image
-                      src={image}
+                      src={catalogPhotos.get(slug) ?? image}
                       alt={alt}
                       widths={[200, 320, 480, 640]}
                       sizes={id === 'goods'
@@ -173,7 +180,7 @@ const description = shop.description;
       </figure>
 
       <div class="visit-details" data-motion-reveal>
-        <address>〒{shop.postcode}<br />{shop.street}<br />{shop.building}</address>
+        <address>〒{shop.postcode}<br />{shop.region}{shop.locality}{shop.street}<br />{shop.building}</address>
         <p>日本橋駅から徒歩4分<br />東京駅から徒歩8分</p>
         <a class="action action-outline map-link" href={mapLink}>
           <Icon name="simple-icons:googlemaps" size={18} aria-hidden="true" />
@@ -188,7 +195,7 @@ const description = shop.description;
     <div class="container contact-layout">
       <div class="contact-intro">
         <h2 id="contact-title" data-motion-heading><TitleImage image={contactTitle} text="お問い合わせ" /></h2>
-        <p>商品や営業日については、LINEまたはお電話でお問い合わせください。</p>
+        <p>商品や営業日については、LINE・お電話・メールでお問い合わせください。</p>
         <ShopHours />
       </div>
       <div class="contact-methods" data-motion-cascade>
@@ -203,6 +210,12 @@ const description = shop.description;
           <span class="contact-method-text">
             <span class="contact-method-label">電話で問い合わせる</span>
             <strong>{shop.phone}</strong>
+          </span>
+        </a>
+        <a class="contact-method contact-method-email" href={`mailto:${shop.email}`}>
+          <span class="contact-method-text">
+            <span class="contact-method-label">メールで問い合わせる</span>
+            <strong>{shop.email}</strong>
           </span>
         </a>
         <SocialLinks />

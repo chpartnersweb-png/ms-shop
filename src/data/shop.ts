@@ -6,21 +6,33 @@ import pouchPhoto from '../assets/products/nathalie-pouch.jpg';
 
 export const shop = {
   name: 'エムズショップ',
-  description: '東京・日本橋のソフビ人形と雑貨のお店、エムズショップ。昭和のセルロイド人形を復刻したオリジナルのデコちゃん・クマちゃんをはじめ、チャーミーちゃん、ナタリー・レテの雑貨をご紹介。日本橋駅徒歩4分、東京駅徒歩8分。商品や在庫はLINE・お電話でご相談ください。',
+  description: '東京・日本橋のソフビ人形と雑貨のお店、エムズショップ。昭和のセルロイド人形を復刻したオリジナルのデコちゃん・クマちゃんをはじめ、チャーミーちゃん、ナタリー・レテの雑貨をご紹介。日本橋駅徒歩4分、東京駅徒歩8分。商品や在庫はLINE・お電話・メールでご相談ください。',
   phone: '03-6225-2383',
+  email: 'emzemz.631@gmail.com',
   postcode: '103-0027',
-  street: '東京都中央区日本橋3丁目5−12',
-  building: '吉野ビル 3階',
+  region: '東京都',
+  locality: '中央区',
+  street: '日本橋3-8-10',
+  building: '島崎ビル5階 ネオトラス内',
   line: 'https://lin.ee/OZYmQyh',
   instagram: 'https://www.instagram.com/emzemz.631/',
   x: 'https://x.com/dekokumaemz',
   hours: {
-    regularDays: [
-      { label: '月曜', dayOfWeek: 'Monday' },
-      { label: '金曜', dayOfWeek: 'Friday' },
+    schedule: [
+      {
+        label: '月曜・金曜',
+        days: ['Monday', 'Friday'],
+        periods: [{ opens: '13:00', closes: '17:00' }],
+      },
+      {
+        label: '木曜',
+        days: ['Thursday'],
+        periods: [
+          { opens: '10:00', closes: '11:30' },
+          { opens: '13:00', closes: '17:00' },
+        ],
+      },
     ],
-    opens: '13:00',
-    closes: '17:00',
     irregular: '土日祝は不定期営業',
     closed: '火曜・水曜',
   },
@@ -28,7 +40,7 @@ export const shop = {
 
 export const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 export const phoneLink = `tel:+81${shop.phone.slice(1).replaceAll('-', '')}`;
-export const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.street} ${shop.building}`)}`;
+export const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.region}${shop.locality}${shop.street} ${shop.building}`)}`;
 
 export const categories = [
   { id: 'sofubi', title: 'ソフビ人形' },

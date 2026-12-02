@@ -46,6 +46,7 @@ const structuredData = {
       url: rootUrl.href,
       description: shop.description,
       telephone: phoneLink.replace('tel:', ''),
+      email: shop.email,
       image: new URL(originalPhoto.src, rootUrl).href,
       logo: new URL(wordmark.src, rootUrl).href,
       sameAs: [shop.line, shop.instagram, shop.x],
@@ -53,17 +54,19 @@ const structuredData = {
       address: {
         '@type': 'PostalAddress',
         postalCode: shop.postcode,
-        addressRegion: '東京都',
-        addressLocality: '中央区',
-        streetAddress: '日本橋3丁目5−12 吉野ビル 3階',
+        addressRegion: shop.region,
+        addressLocality: shop.locality,
+        streetAddress: `${shop.street} ${shop.building}`,
         addressCountry: 'JP',
       },
-      openingHoursSpecification: {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: shop.hours.regularDays.map(({ dayOfWeek }) => `https://schema.org/${dayOfWeek}`),
-        opens: shop.hours.opens,
-        closes: shop.hours.closes,
-      },
+      openingHoursSpecification: shop.hours.schedule.flatMap(({ days, periods }) =>
+        periods.map(({ opens, closes }) => ({
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: days.map((day) => `https://schema.org/${day}`),
+          opens,
+          closes,
+        })),
+      ),
     },
     {
       '@type': 'WebSite',

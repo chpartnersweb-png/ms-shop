@@ -208,6 +208,9 @@ img {
 }
 
 .feature-banner {
+  --feature-column-gap: clamp(0.5rem, 2vw, 2rem);
+  /* The Deco cutout is 1199 × 1312 px. Limit both figures to its column. */
+  --feature-doll-height: min(80cqh, 48rem, calc((100cqw - 2 * var(--feature-column-gap)) / 3.25 * 1312 / 1199));
   container-type: size;
   position: relative;
   display: grid;
@@ -215,7 +218,7 @@ img {
   min-height: 0;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(0.5rem, 2vw, 2rem);
+  gap: var(--feature-column-gap);
   padding: clamp(0.75rem, 3vw, 3rem);
   overflow: hidden;
   background: var(--paper);
@@ -232,8 +235,10 @@ img {
 
 .feature-doll {
   position: relative;
-  width: 100%;
-  height: min(80cqh, 48rem);
+  justify-self: center;
+  width: auto;
+  max-width: 100%;
+  height: var(--feature-doll-height);
   min-height: 0;
   object-fit: contain;
   filter: drop-shadow(0 0.65rem 0.5rem #56311f40);
@@ -245,6 +250,9 @@ img {
 
 .feature-kuma {
   grid-column: 3;
+  /* Account for each image's transparent margins to keep the visible height at 16:20. */
+  height: calc(var(--feature-doll-height) * 0.868);
+  translate: 0 10.6%;
 }
 
 .feature-copy {
@@ -650,6 +658,16 @@ img {
   font-weight: 700;
 }
 
+.hours-schedule {
+  display: block;
+}
+
+.hours a {
+  color: var(--deep-red);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .contact {
   padding-block: clamp(3.25rem, 7.5vw, 6.5rem);
   border-block: 1px solid #bb95777f;
@@ -734,6 +752,10 @@ img {
 .contact-method-phone strong {
   font-size: clamp(1.4rem, 3vw, 2.15rem);
   font-variant-numeric: tabular-nums;
+}
+
+.contact-method-email strong {
+  overflow-wrap: anywhere;
 }
 
 .contact-actions {
@@ -1096,6 +1118,7 @@ html:root:has(.product-dialog[open]) {
 
 @media (max-aspect-ratio: 1/1) {
   .feature-banner {
+    --feature-doll-height: min(62.5cqh, calc((100cqw - var(--feature-column-gap)) / 2 * 1312 / 1199));
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: minmax(0, 0.75fr) minmax(0, 1.25fr);
     row-gap: 0;
@@ -1109,7 +1132,6 @@ html:root:has(.product-dialog[open]) {
 
   .feature-doll {
     grid-row: 2;
-    height: 100%;
   }
 
   .feature-kuma {

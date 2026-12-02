@@ -2,13 +2,18 @@
 import { shop } from '../data/shop';
 
 const { hours } = shop;
-const regularDays = hours.regularDays.map(({ label }) => label).join('・');
 ---
 
 <dl class="hours">
   <div>
     <dt>営業時間</dt>
-    <dd>{regularDays} {hours.opens}〜{hours.closes}<br />{hours.irregular}</dd>
+    <dd>
+      {hours.schedule.map(({ label, periods }) => (
+        <span class="hours-schedule">{label} {periods.map(({ opens, closes }) => `${opens}〜${closes}`).join('・')}</span>
+      ))}
+      {hours.irregular}<br />
+      <a href={shop.x}>営業日時はXでご確認ください</a>
+    </dd>
   </div>
   <div>
     <dt>定休日</dt>
