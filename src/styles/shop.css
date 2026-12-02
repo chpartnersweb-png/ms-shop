@@ -13,7 +13,9 @@
   --gold-line: #e8c48b;
   --edge: clamp(1rem, 4vw, 3.5rem);
   --gutter: clamp(0.55rem, 1.3vw, 1rem);
-  --floating-line-size: clamp(3.35rem, 4.6vw, 3.8rem);
+  --floating-social-size: clamp(3.35rem, 4.6vw, 3.8rem);
+  --floating-social-gap: 0.55rem;
+  --floating-social-height: calc(3 * var(--floating-social-size) + 2 * var(--floating-social-gap));
   --display: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
 }
 
@@ -23,7 +25,7 @@
 
 html {
   scroll-padding-top: 1.25rem;
-  scroll-padding-bottom: calc(var(--floating-line-size) + 1.15rem + env(safe-area-inset-bottom));
+  scroll-padding-bottom: calc(var(--floating-social-height) + 1.15rem + env(safe-area-inset-bottom));
 }
 
 body {
@@ -333,24 +335,48 @@ img {
   color: #06c755;
 }
 
-.floating-line {
+.floating-social {
   position: fixed;
   z-index: 3;
   inset-inline-end: max(0.85rem, env(safe-area-inset-right));
   inset-block-end: max(0.85rem, env(safe-area-inset-bottom));
   display: grid;
-  width: var(--floating-line-size);
-  height: var(--floating-line-size);
+  gap: var(--floating-social-gap);
+}
+
+.floating-social-link {
+  display: grid;
+  width: var(--floating-social-size);
+  height: var(--floating-social-size);
   place-items: center;
   border: 2px solid var(--white);
   border-radius: 0.9rem;
-  background: #00793d;
   color: var(--white);
   box-shadow: 0 3px 12px #30231640;
 }
 
+.floating-line {
+  background: #00793d;
+}
+
 .floating-line:hover {
   background: #006634;
+}
+
+.floating-instagram {
+  background: radial-gradient(circle at 28% 105%, #ffd776 0%, #f59136 24%, #e83d69 49%, #b62da3 72%, #6750bd 100%);
+}
+
+.floating-instagram:hover {
+  filter: brightness(1.08);
+}
+
+.floating-x {
+  background: #151515;
+}
+
+.floating-x:hover {
+  background: #303030;
 }
 
 .catalog,
@@ -720,16 +746,43 @@ img {
 .footer-content {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
   padding-block: 0.9rem 1.4rem;
-  padding-inline-end: calc(var(--floating-line-size) + env(safe-area-inset-right));
+  padding-inline-end: calc(var(--floating-social-size) + env(safe-area-inset-right));
   color: var(--muted);
   font-size: 0.875rem;
 }
 
 .footer-content small {
   font-size: inherit;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.social-links a {
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.25rem;
+  color: var(--deep-red);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.social-links a:hover {
+  color: var(--rust);
+}
+
+.social-links [data-icon] {
+  flex: none;
 }
 
 .product-page {
@@ -1032,8 +1085,8 @@ html:root:has(.product-dialog[open]) {
     scroll-padding-bottom: 0;
   }
 
-  .floating-line {
-    inset-block-end: calc((100% - var(--floating-line-size)) / 2);
+  .floating-social {
+    inset-block-end: calc((100% - var(--floating-social-height)) / 2);
   }
 
   .footer-content {
@@ -1072,6 +1125,16 @@ html:root:has(.product-dialog[open]) {
 }
 
 @media (max-width: 700px) {
+  :root {
+    --floating-social-size: 2.75rem;
+    --floating-social-gap: 0.45rem;
+  }
+
+  .floating-social-link [data-icon] {
+    width: 24px;
+    height: 24px;
+  }
+
   .photo-carousel {
     --photo-width: clamp(10rem, 52vw, 18rem);
   }
@@ -1192,15 +1255,15 @@ html:root:has(.product-dialog[open]) {
   .action,
   .product-card,
   .contact-method,
-  .floating-line {
+  .floating-social-link {
     transition: background-color 160ms ease;
   }
 
-  .floating-line [data-icon] {
+  .floating-social-link [data-icon] {
     transition: transform 180ms ease;
   }
 
-  .floating-line:hover [data-icon] {
+  .floating-social-link:hover [data-icon] {
     transform: scale(1.06);
   }
 }

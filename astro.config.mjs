@@ -8,7 +8,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     icon({
-      include: { 'simple-icons': ['line', 'googlemaps'] },
+      include: { 'simple-icons': ['line', 'googlemaps', 'instagram', 'x'] },
     }),
   ],
 });

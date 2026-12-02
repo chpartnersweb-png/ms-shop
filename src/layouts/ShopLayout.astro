@@ -8,6 +8,7 @@ import allTitle from '../assets/titles/all.png';
 import sofubiTitle from '../assets/titles/sofubi.png';
 import goodsTitle from '../assets/titles/goods.png';
 import TitleImage from '../components/TitleImage.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import { categories, home, mapLink, phoneLink, products, shop } from '../data/shop';
 import 'lenis/dist/lenis.css';
 import '../styles/shop.css';
@@ -47,7 +48,7 @@ const structuredData = {
       telephone: phoneLink.replace('tel:', ''),
       image: new URL(originalPhoto.src, rootUrl).href,
       logo: new URL(wordmark.src, rootUrl).href,
-      sameAs: [shop.line],
+      sameAs: [shop.line, shop.instagram, shop.x],
       hasMap: mapLink,
       address: {
         '@type': 'PostalAddress',
@@ -196,12 +197,21 @@ const categoryTitles = { sofubi: sofubiTitle, goods: goodsTitle };
     <footer class="site-footer">
       <div class="container footer-content">
         <small>© エムズショップ</small>
+        <SocialLinks includeLine />
         <a href="#top">ページの先頭へ</a>
       </div>
     </footer>
-    <a class="floating-line" href={shop.line} aria-label="公式LINEで問い合わせる" data-motion-float>
-      <Icon is:inline name="simple-icons:line" size={32} aria-hidden="true" />
-    </a>
+    <nav class="floating-social" aria-label="公式SNS">
+      <a class="floating-social-link floating-line" href={shop.line} aria-label="公式LINEで問い合わせる" data-motion-float>
+        <Icon is:inline name="simple-icons:line" size={32} aria-hidden="true" />
+      </a>
+      <a class="floating-social-link floating-instagram" href={shop.instagram} aria-label="エムズショップの公式Instagram" data-motion-float>
+        <Icon is:inline name="simple-icons:instagram" size={30} aria-hidden="true" />
+      </a>
+      <a class="floating-social-link floating-x" href={shop.x} aria-label="エムズショップの公式X" data-motion-float>
+        <Icon is:inline name="simple-icons:x" size={27} aria-hidden="true" />
+      </a>
+    </nav>
     <script>
       import '../scripts/shop-motion';
     </script>

@@ -1,0 +1,24 @@
+---
+import { Icon } from 'astro-icon/components';
+import { shop } from '../data/shop';
+
+interface Props {
+  includeLine?: boolean;
+}
+
+const { includeLine = false } = Astro.props;
+---
+
+<nav class="social-links" aria-label="公式SNS">
+  {includeLine && (
+    <a href={shop.line} aria-label="エムズショップの公式LINE">
+      <Icon is:inline name="simple-icons:line" size={20} aria-hidden="true" />
+    </a>
+  )}
+  <a href={shop.instagram} aria-label="エムズショップの公式Instagram">
+    <Icon is:inline name="simple-icons:instagram" size={20} aria-hidden="true" />
+  </a>
+  <a href={shop.x} aria-label="エムズショップの公式X">
+    <Icon is:inline name="simple-icons:x" size={18} aria-hidden="true" />
+  </a>
+</nav>

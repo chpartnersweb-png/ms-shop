@@ -12,6 +12,8 @@ export const shop = {
   street: '東京都中央区日本橋3丁目5−12',
   building: '吉野ビル 3階',
   line: 'https://lin.ee/OZYmQyh',
+  instagram: 'https://www.instagram.com/emzemz.631/',
+  x: 'https://x.com/dekokumaemz',
   hours: {
     regularDays: [
       { label: '月曜', dayOfWeek: 'Monday' },

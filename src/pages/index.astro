@@ -29,6 +29,7 @@ import TitleImage from '../components/TitleImage.astro';
 import ShopHours from '../components/ShopHours.astro';
 import ProductDialog from '../components/ProductDialog.astro';
 import PhotoCarousel from '../components/PhotoCarousel.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 
 const gallery = [
   { image: originalPhoto, alt: '手を広げるピンクのデコちゃんと、リボンをつけたクマちゃん' },
@@ -204,6 +205,7 @@ const description = shop.description;
             <strong>{shop.phone}</strong>
           </span>
         </a>
+        <SocialLinks />
       </div>
     </div>
   </section>
