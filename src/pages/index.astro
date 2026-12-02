@@ -1,16 +1,248 @@
 ---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import ShopLayout from '../layouts/ShopLayout.astro';
+import { categories, home, mapLink, phoneLink, products, shop } from '../data/shop';
+import darumaPhoto from '../assets/08C6F9CC-6ED8-4E6B-81DA-BAEA6B0975DD.jpg';
+import winterPhoto from '../assets/21CB5964-CDE8-4449-835B-5F84416F4370.jpg';
+import originalPhoto from '../assets/3F6088D5-DF64-4D4A-868E-0C4E063AD22A.jpg';
+import heroPaper from '../assets/hero/hero-paper.webp';
+import heroDeco from '../assets/hero/hero-deco-cutout.webp';
+import heroKuma from '../assets/hero/hero-kuma-cutout.webp';
+import greenCostumePhoto from '../assets/46915D51-07BA-4FAA-99DC-0CE88F183C88.jpg';
+import summerPhoto from '../assets/4AECA2A1-6696-42F1-A92D-7AD84F82837C.jpg';
+import shopPhoto from '../assets/975ECC8C-E323-4898-A7B6-A1D6A7274844.jpg';
+import costumesPhoto from '../assets/E1420E9B-9643-48BA-8512-BAC7CBA50850.jpg';
+import pairPhoto from '../assets/IMG_0108.jpg';
+import beretPhoto from '../assets/IMG_3851.png';
+import displayPhoto from '../assets/IMG_3852.png';
+import shelfPhoto from '../assets/IMG_3853.png';
+import rabbitsPhoto from '../assets/IMG_3862.png';
+import collectionPhoto from '../assets/IMG_3863.png';
+import featureTitle from '../assets/titles/feature-geometric.png';
+import featureLocation from '../assets/titles/feature-location.png';
+import catalogTitle from '../assets/titles/catalog.png';
+import catalogInquiry from '../assets/titles/catalog-inquiry.png';
+import visitTitle from '../assets/titles/visit.png';
+import contactTitle from '../assets/titles/contact.png';
+import TitleImage from '../components/TitleImage.astro';
+import ShopHours from '../components/ShopHours.astro';
+import ProductDialog from '../components/ProductDialog.astro';
+import PhotoCarousel from '../components/PhotoCarousel.astro';
+
+const gallery = [
+  { image: originalPhoto, alt: '手を広げるピンクのデコちゃんと、リボンをつけたクマちゃん' },
+  { image: summerPhoto, alt: '砂浜に並ぶ、夏の装いをした4体の人形' },
+  { image: winterPhoto, alt: '雪景色に並ぶ、白い毛足の衣装を着た人形たち' },
+  { image: darumaPhoto, alt: '赤やピンクの丸い人形が並ぶ様子' },
+  { image: rabbitsPhoto, alt: '青とピンクのふわふわしたウサギの衣装を着た人形' },
+  { image: costumesPhoto, alt: '赤と青の鬼の衣装などを着た人形の集合写真' },
+  { image: pairPhoto, alt: 'おそろいの緑の衣装で手をつなぐ2体の人形' },
+  { image: beretPhoto, alt: '緑のベレー帽をかぶった人形' },
+  { image: greenCostumePhoto, alt: '目の付いた緑色の着ぐるみを着た人形' },
+];
+
+const displays = [
+  { image: shopPhoto, alt: '色とりどりの人形や雑貨が並ぶ店舗の棚' },
+  { image: shelfPhoto, alt: '動物の衣装を着た人形が並ぶ棚の一角' },
+  { image: displayPhoto, alt: '緑のクロスを敷いた台に並ぶ人形の展示' },
+  { image: collectionPhoto, alt: '帽子やドレスでおめかしした人形の展示' },
+];
+
+const title = 'エムズショップ｜東京・日本橋のソフビ人形と雑貨';
+const description =
+  '東京・日本橋のエムズショップ。昭和のセルロイド人形をソフビで復刻したデコちゃん・クマちゃんのほか、チャーミーちゃんや雑貨を取り扱っています。';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Store',
+  name: shop.name,
+  description,
+  telephone: phoneLink.replace('tel:', ''),
+  address: {
+    '@type': 'PostalAddress',
+    postalCode: shop.postcode,
+    addressRegion: '東京都',
+    addressLocality: '中央区',
+    streetAddress: '日本橋3丁目5−12 吉野ビル 3階',
+    addressCountry: 'JP',
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: shop.hours.regularDays.map(({ dayOfWeek }) => dayOfWeek),
+    opens: shop.hours.opens,
+    closes: shop.hours.closes,
+  },
+};
+
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<ShopLayout title={title} description={description}>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
+
+  <section id="original" class="feature" aria-labelledby="feature-title">
+    <div class="feature-banner">
+      <Image
+        class="feature-paper"
+        src={heroPaper}
+        alt=""
+        widths={[760, 1080, 1440, 1672]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        aria-hidden="true"
+      />
+      <Image
+        class="feature-doll feature-deco"
+        src={heroDeco}
+        alt="赤い水玉のパンツをはいて両手を広げるデコちゃん"
+        widths={[240, 400, 600, 900, 1199]}
+        sizes="(max-aspect-ratio: 1/1) 45vw, 28vw"
+        loading="eager"
+        data-motion-hero
+      />
+      <div class="feature-copy">
+        <p class="feature-location" data-motion-intro>
+          <TitleImage image={featureLocation} text="東京・日本橋のソフビ人形と雑貨" />
+        </p>
+        <h1 id="feature-title" data-motion-intro><TitleImage image={featureTitle} text="デコちゃんとクマちゃん" /></h1>
+      </div>
+      <Image
+        class="feature-doll feature-kuma"
+        src={heroKuma}
+        alt="首元にリボンをつけたピンクのクマちゃん"
+        widths={[240, 400, 600, 900, 1122]}
+        sizes="(max-aspect-ratio: 1/1) 45vw, 28vw"
+        loading="eager"
+        data-motion-hero
+      />
+    </div>
+    <div class="feature-summary" data-motion-reveal>
+      <p>昭和のセルロイド人形をソフビで復刻した、エムズショップのオリジナルです。</p>
+      <a class="action action-primary" href="#sofubi">ソフビ人形を見る</a>
+    </div>
+  </section>
+
+  <section id="lineup" class="container catalog" aria-labelledby="catalog-title">
+    <div class="section-heading">
+      <h2 id="catalog-title" data-motion-heading><TitleImage image={catalogTitle} text="商品一覧" /></h2>
+    </div>
+
+    <div class="catalog-groups">
+      {categories.map(({ id, title }) => (
+        <section id={id} class={`catalog-group catalog-${id}`} aria-labelledby={`${id}-title`}>
+          <h3 id={`${id}-title`} data-motion-heading>{title}</h3>
+          <div class="catalog-items">
+            <ul class="product-grid" role="list" data-motion-cascade>
+              {products.filter((product) => product.category === id).map(({ name, price, image, alt, slug }) => (
+                <li>
+                  <a
+                    id={`item-${slug}`}
+                    class="product-card"
+                    href={`${home}items/${slug}/`}
+                    aria-labelledby={`${slug}-name ${slug}-price`}
+                    aria-haspopup="dialog"
+                    data-product-open={slug}
+                  >
+                    <Image
+                      src={image}
+                      alt={alt}
+                      widths={[200, 320, 480, 640]}
+                      sizes={id === 'goods'
+                        ? '(max-width: 580px) 38vw, 230px'
+                        : '(max-width: 700px) 44vw, (max-width: 960px) 23vw, 235px'}
+                    />
+                    <div class="product-copy">
+                      <h4 id={`${slug}-name`}>{name}</h4>
+                      <div class="product-card-actions">
+                        <p id={`${slug}-price`} class="product-price">{price}</p>
+                        <span class="product-detail-label" aria-hidden="true">詳細を見る</span>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))}
+    </div>
+    <a class="action action-outline catalog-inquiry" href="#contact" data-motion-reveal>
+      <TitleImage image={catalogInquiry} text="商品・在庫のお問い合わせ" />
+    </a>
+  </section>
+
+  <ProductDialog />
+
+  <section id="gallery" class="gallery" aria-label="人形の写真">
+    <PhotoCarousel photos={gallery} />
+  </section>
+
+  <section id="access" class="container visit" aria-labelledby="visit-title">
+    <div class="section-heading">
+      <h2 id="visit-title" data-motion-heading><TitleImage image={visitTitle} text="店舗・アクセス" /></h2>
+    </div>
+
+    <div class="visit-layout">
+      <figure class="visit-photos">
+        <div data-motion-cascade>
+          {displays.map(({ image, alt }) => (
+            <Image
+              src={image}
+              alt={alt}
+              widths={[230, 360, 580]}
+              sizes="(max-width: 700px) 44vw, 305px"
+            />
+          ))}
+        </div>
+      </figure>
+
+      <div class="visit-details" data-motion-reveal>
+        <address>〒{shop.postcode}<br />{shop.street}<br />{shop.building}</address>
+        <p>日本橋駅から徒歩4分<br />東京駅から徒歩8分</p>
+        <a class="action action-outline map-link" href={mapLink}>
+          <Icon name="simple-icons:googlemaps" size={18} aria-hidden="true" />
+          Google マップで見る
+        </a>
+        <ShopHours />
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="container contact-layout">
+      <div class="contact-intro">
+        <h2 id="contact-title" data-motion-heading><TitleImage image={contactTitle} text="お問い合わせ" /></h2>
+        <p>商品や営業日については、LINEまたはお電話でお問い合わせください。</p>
+        <ShopHours />
+      </div>
+      <div class="contact-methods" data-motion-cascade>
+        <a class="contact-method contact-method-line" href={shop.line}>
+          <Icon is:inline class="line-icon" name="simple-icons:line" size={44} aria-hidden="true" />
+          <span class="contact-method-text">
+            <span class="contact-method-label">公式アカウント</span>
+            <strong>LINEで問い合わせる</strong>
+          </span>
+        </a>
+        <a class="contact-method contact-method-phone" href={phoneLink}>
+          <span class="contact-method-text">
+            <span class="contact-method-label">電話で問い合わせる</span>
+            <strong>{shop.phone}</strong>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <script>
+    const header = document.querySelector<HTMLElement>('.site-header');
+    const hero = document.querySelector<HTMLElement>('.feature');
+
+    if (header && hero) {
+      const updateHeaderHeight = () => {
+        hero.style.setProperty('--site-header-height', `${header.getBoundingClientRect().height}px`);
+      };
+      updateHeaderHeight();
+      new ResizeObserver(updateHeaderHeight).observe(header);
+    }
+  </script>
+</ShopLayout>

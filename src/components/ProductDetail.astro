@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import { categories, phoneLink, shop, type products } from '../data/shop';
+
+interface Props {
+  product: (typeof products)[number];
+  inDialog?: boolean;
+}
+
+const { product, inDialog = false } = Astro.props;
+const Heading = inDialog ? 'h2' : 'h1';
+const pageMotion = inDialog ? undefined : true;
+const category = categories.find(({ id }) => id === product.category);
+---
+
+<article class="product-detail">
+  <figure class="detail-photo" data-motion-reveal={pageMotion}>
+    <Image
+      src={product.image}
+      alt={product.alt}
+      widths={[360, 540, 760, 1000]}
+      sizes={inDialog ? '(max-width: 700px) calc(100vw - 80px), 470px' : '(max-width: 700px) calc(100vw - 36px), 540px'}
+      loading="eager"
+      fetchpriority={inDialog ? undefined : 'high'}
+    />
+  </figure>
+  <div class="detail-info">
+    <p class="detail-category">{category?.title}{product.original && <span>エムズオリジナル</span>}</p>
+    <Heading class="detail-title" id={inDialog ? 'product-dialog-title' : undefined} data-motion-intro={pageMotion}>
+      {product.name}
+    </Heading>
+    <p class="detail-introduction">{product.introduction}</p>
+    <div class="detail-description">
+      {product.details.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <div class="detail-price-row">
+      <span>販売価格</span>
+      <p class="detail-price" data-motion-intro={pageMotion}>{product.price}</p>
+    </div>
+    <div class="detail-contact" data-motion-reveal={pageMotion}>
+      <p>「{product.name}」の色・柄や在庫について、お気軽にお問い合わせください。</p>
+      <div class="contact-actions">
+        <a class="action action-primary" href={shop.line}>
+          <Icon is:inline class="line-icon" name="simple-icons:line" size={18} aria-hidden="true" />
+          この商品をLINEで問い合わせる
+          <span class="detail-contact-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="detail-phone" href={phoneLink}><span>お電話でのご相談</span> {shop.phone}</a>
+      </div>
+    </div>
+  </div>
+</article>

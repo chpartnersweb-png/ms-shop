@@ -1,0 +1,78 @@
+---
+import ProductDetail from './ProductDetail.astro';
+import { products } from '../data/shop';
+import wordmark from '../assets/titles/wordmark.png';
+import TitleImage from './TitleImage.astro';
+---
+
+<dialog class="product-dialog" aria-labelledby="product-dialog-title" data-product-dialog data-lenis-prevent>
+  <form class="product-dialog-bar" method="dialog">
+    <div class="product-dialog-wordmark"><TitleImage image={wordmark} text="エムズショップ" /></div>
+    <button class="product-dialog-close" type="submit" autofocus>
+      <span aria-hidden="true">×</span> 閉じる
+    </button>
+  </form>
+  <div class="product-dialog-content" data-product-dialog-content></div>
+</dialog>
+
+{products.map((product) => (
+  <template id={`product-detail-${product.slug}`}>
+    <ProductDetail product={product} inDialog />
+  </template>
+))}
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-product-dialog]');
+  const content = dialog?.querySelector('[data-product-dialog-content]');
+
+  if (dialog && content && typeof dialog.showModal === 'function') {
+    let activeCard: HTMLAnchorElement | null = null;
+    let pressedBackdrop = false;
+
+    const isBackdrop = (event: MouseEvent) => {
+      if (event.target !== dialog) return false;
+
+      const { left, right, top, bottom } = dialog.getBoundingClientRect();
+      return event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
+    };
+
+    document.addEventListener('click', (event) => {
+      if (
+        event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey || !(event.target instanceof Element) || dialog.open
+      ) return;
+
+      const card = event.target.closest<HTMLAnchorElement>('a[data-product-open]');
+      if (!card) return;
+
+      const template = document.getElementById(`product-detail-${card.dataset.productOpen}`);
+      if (!(template instanceof HTMLTemplateElement)) return;
+
+      event.preventDefault();
+      activeCard = card;
+      pressedBackdrop = false;
+      content.replaceChildren(template.content.cloneNode(true));
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      document.dispatchEvent(new Event('shop:dialogchange'));
+    });
+
+    dialog.addEventListener('pointerdown', (event) => {
+      pressedBackdrop = isBackdrop(event);
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (pressedBackdrop && isBackdrop(event)) dialog.close();
+      pressedBackdrop = false;
+    });
+
+    dialog.addEventListener('close', () => {
+      if (dialog.open) return;
+
+      content.replaceChildren();
+      document.dispatchEvent(new Event('shop:dialogchange'));
+      activeCard?.focus({ preventScroll: true });
+      activeCard = null;
+    });
+  }
+</script>

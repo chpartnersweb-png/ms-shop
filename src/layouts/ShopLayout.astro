@@ -1,0 +1,81 @@
+---
+import { getImage } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import originalPhoto from '../assets/3F6088D5-DF64-4D4A-868E-0C4E063AD22A.jpg';
+import shopPhoto from '../assets/975ECC8C-E323-4898-A7B6-A1D6A7274844.jpg';
+import wordmark from '../assets/titles/wordmark.png';
+import allTitle from '../assets/titles/all.png';
+import sofubiTitle from '../assets/titles/sofubi.png';
+import goodsTitle from '../assets/titles/goods.png';
+import TitleImage from '../components/TitleImage.astro';
+import { categories, home, shop } from '../data/shop';
+import 'lenis/dist/lenis.css';
+import '../styles/shop.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const [favicon, backdrop] = await Promise.all([
+  getImage({ src: originalPhoto, width: 64, height: 64, format: 'png' }),
+  getImage({ src: shopPhoto, width: 1440, format: 'webp', quality: 72 }),
+]);
+const categoryTitles = { sofubi: sofubiTitle, goods: goodsTitle };
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f3e5cb" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" type="image/png" href={favicon.src} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+    <slot name="head" />
+  </head>
+  <body id="top" style={`--shop-background: url("${backdrop.src}");`}>
+    <a class="skip-link" href="#main">本文へ移動</a>
+    <header class="site-header">
+      <div class="container masthead">
+        <a class="wordmark" href={home} data-motion-intro><TitleImage image={wordmark} text={shop.name} /></a>
+        <nav class="shop-nav" aria-label="店舗情報" data-motion-intro>
+          <a href={`${home}#access`}>店舗案内</a>
+          <a href={`${home}#contact`}>お問い合わせ</a>
+        </nav>
+      </div>
+      <nav class="container category-nav" aria-label="商品を探す">
+        <a href={`${home}#lineup`} data-motion-intro><TitleImage image={allTitle} text="すべての商品" /></a>
+        {categories.map(({ id, title }) => (
+          <a href={`${home}#${id}`} data-motion-intro><TitleImage image={categoryTitles[id]} text={title} /></a>
+        ))}
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <small>© エムズショップ</small>
+        <a href="#top">ページの先頭へ</a>
+      </div>
+    </footer>
+    <a class="floating-line" href={shop.line} aria-label="公式LINEで問い合わせる" data-motion-float>
+      <Icon is:inline name="simple-icons:line" size={32} aria-hidden="true" />
+    </a>
+    <script>
+      import '../scripts/shop-motion';
+    </script>
+  </body>
+</html>

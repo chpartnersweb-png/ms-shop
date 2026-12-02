@@ -1,0 +1,35 @@
+---
+import ProductDetail from '../../components/ProductDetail.astro';
+import ShopLayout from '../../layouts/ShopLayout.astro';
+import { categories, home, products, shop } from '../../data/shop';
+
+interface Props {
+  product: (typeof products)[number];
+}
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const category = categories.find(({ id }) => id === product.category);
+---
+
+<ShopLayout title={`${product.name}｜${shop.name}`} description={product.description}>
+  <div class="container product-page">
+    <nav class="breadcrumb" aria-label="現在の位置">
+      <a href={`${home}#lineup`}>商品一覧</a>
+      <span aria-hidden="true">/</span>
+      <a href={`${home}#${product.category}`}>{category?.title}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{product.name}</span>
+    </nav>
+
+    <ProductDetail product={product} />
+
+    <a class="action action-outline return-link" href={`${home}#item-${product.slug}`}>商品一覧へ戻る</a>
+  </div>
+</ShopLayout>

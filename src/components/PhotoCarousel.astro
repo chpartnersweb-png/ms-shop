@@ -1,0 +1,165 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  photos: { image: ImageMetadata; alt: string }[];
+}
+
+const { photos } = Astro.props;
+---
+
+<div class="photo-carousel" data-photo-carousel aria-roledescription="カルーセル">
+  <div class="photo-carousel-viewport" tabindex="0" role="group" aria-label="人形の写真。左右の矢印キーで写真を送れます" data-carousel-viewport>
+    <div class="photo-carousel-track" data-carousel-track>
+      <ul class="photo-strip" role="list" data-carousel-photos>
+        {photos.map(({ image, alt }) => (
+          <li>
+            <Image
+              src={image}
+              alt={alt}
+              widths={[240, 360, 540, 720]}
+              sizes="(max-width: 700px) 52vw, (max-width: 1300px) 22vw, 288px"
+              draggable="false"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const carousel = document.querySelector<HTMLElement>('[data-photo-carousel]');
+  const viewport = carousel?.querySelector<HTMLElement>('[data-carousel-viewport]');
+  const track = carousel?.querySelector<HTMLElement>('[data-carousel-track]');
+  const photos = carousel?.querySelector<HTMLElement>('[data-carousel-photos]');
+
+  if (carousel && viewport && track && photos) {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const speed = 28;
+    let animation: Animation | undefined;
+    let duration = 0;
+    let groupWidth = 0;
+    let hovered = false;
+    let focused = false;
+    let visible = false;
+    let dragging = false;
+    let seeking = false;
+    let pointerId: number | null = null;
+    let startX = 0;
+    let startTime = 0;
+    const playhead = { time: 0 };
+
+    const wrapTime = (time: number) => ((time % duration) + duration) % duration;
+    const syncPlayback = () => {
+      const paused = motion.matches || hovered || focused || dragging || seeking || !visible ||
+        document.hidden || Boolean(document.querySelector('[data-product-dialog][open]'));
+      if (paused) animation?.pause();
+      else animation?.play();
+    };
+
+    const configure = () => {
+      const width = photos.getBoundingClientRect().width;
+      if (!width) return;
+
+      // Extra copies cover the viewport throughout the loop, including wide screens.
+      while (track.children.length < Math.ceil(viewport.clientWidth / width) + 2) {
+        const copy = photos.cloneNode(true) as HTMLElement;
+        copy.removeAttribute('data-carousel-photos');
+        copy.setAttribute('aria-hidden', 'true');
+        copy.inert = true;
+        copy.querySelectorAll('img').forEach((image) => { image.alt = ''; });
+        track.append(copy);
+      }
+      if (width === groupWidth) return;
+
+      gsap.killTweensOf(playhead);
+      seeking = false;
+      const progress = animation && duration ? wrapTime(Number(animation.currentTime ?? 0)) / duration : 0;
+      animation?.cancel();
+      groupWidth = width;
+      duration = width / speed * 1000;
+      animation = track.animate(
+        [{ transform: 'translateX(0)' }, { transform: `translateX(-${width}px)` }],
+        { duration, iterations: Infinity, easing: 'linear' },
+      );
+      animation.currentTime = progress * duration;
+      carousel.classList.add('is-ready');
+      syncPlayback();
+    };
+
+    const movePhoto = (direction: number) => {
+      if (!animation || !duration) return;
+
+      gsap.killTweensOf(playhead);
+      seeking = true;
+      syncPlayback();
+      const step = photos.getBoundingClientRect().width / photos.children.length;
+      playhead.time = Number(animation.currentTime ?? 0);
+      gsap.to(playhead, {
+        time: playhead.time + direction * step / speed * 1000,
+        duration: motion.matches ? 0 : 0.5,
+        ease: 'power2.out',
+        onUpdate: () => { if (animation) animation.currentTime = wrapTime(playhead.time); },
+        onComplete: () => { seeking = false; syncPlayback(); },
+      });
+    };
+
+    viewport.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      movePhoto(event.key === 'ArrowRight' ? 1 : -1);
+    });
+    viewport.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') { hovered = true; syncPlayback(); }
+    });
+    viewport.addEventListener('pointerleave', () => { hovered = false; syncPlayback(); });
+    carousel.addEventListener('focusin', () => { focused = true; syncPlayback(); });
+    carousel.addEventListener('focusout', (event) => {
+      if (event.relatedTarget instanceof Node && carousel.contains(event.relatedTarget)) return;
+      focused = false;
+      syncPlayback();
+    });
+
+    viewport.addEventListener('pointerdown', (event) => {
+      if (!animation || !event.isPrimary || event.button !== 0) return;
+      gsap.killTweensOf(playhead);
+      seeking = false;
+      dragging = true;
+      pointerId = event.pointerId;
+      startX = event.clientX;
+      startTime = Number(animation.currentTime ?? 0);
+      viewport.setPointerCapture(event.pointerId);
+      viewport.classList.add('is-dragging');
+      syncPlayback();
+    });
+    viewport.addEventListener('pointermove', (event) => {
+      if (!animation || !dragging || event.pointerId !== pointerId) return;
+      animation.currentTime = wrapTime(startTime + (startX - event.clientX) / speed * 1000);
+    });
+    viewport.addEventListener('lostpointercapture', () => {
+      dragging = false;
+      pointerId = null;
+      viewport.classList.remove('is-dragging');
+      syncPlayback();
+    });
+    viewport.addEventListener('pointerup', (event) => {
+      if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
+    });
+    viewport.addEventListener('pointercancel', (event) => {
+      if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
+    });
+
+    motion.addEventListener('change', syncPlayback);
+    document.addEventListener('visibilitychange', syncPlayback);
+    document.addEventListener('shop:dialogchange', syncPlayback);
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; syncPlayback(); }).observe(carousel);
+    const resize = new ResizeObserver(configure);
+    resize.observe(viewport);
+    resize.observe(photos);
+    configure();
+  }
+</script>
