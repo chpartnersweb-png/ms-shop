@@ -50,36 +50,10 @@ const displays = [
 ];
 
 const title = 'エムズショップ｜東京・日本橋のソフビ人形と雑貨';
-const description =
-  '東京・日本橋のエムズショップ。昭和のセルロイド人形をソフビで復刻したデコちゃん・クマちゃんのほか、チャーミーちゃんや雑貨を取り扱っています。';
-
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'Store',
-  name: shop.name,
-  description,
-  telephone: phoneLink.replace('tel:', ''),
-  address: {
-    '@type': 'PostalAddress',
-    postalCode: shop.postcode,
-    addressRegion: '東京都',
-    addressLocality: '中央区',
-    streetAddress: '日本橋3丁目5−12 吉野ビル 3階',
-    addressCountry: 'JP',
-  },
-  openingHoursSpecification: {
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: shop.hours.regularDays.map(({ dayOfWeek }) => dayOfWeek),
-    opens: shop.hours.opens,
-    closes: shop.hours.closes,
-  },
-};
-
+const description = shop.description;
 ---
 
 <ShopLayout title={title} description={description}>
-  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
-
   <section id="original" class="feature" aria-labelledby="feature-title">
     <div class="feature-banner">
       <Image

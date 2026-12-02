@@ -18,7 +18,7 @@ const { product } = Astro.props;
 const category = categories.find(({ id }) => id === product.category);
 ---
 
-<ShopLayout title={`${product.name}｜${shop.name}`} description={product.description}>
+<ShopLayout title={`${product.name}｜${category?.title}｜${shop.name}（東京・日本橋）`} description={product.description} product={product}>
   <div class="container product-page">
     <nav class="breadcrumb" aria-label="現在の位置">
       <a href={`${home}#lineup`}>商品一覧</a>

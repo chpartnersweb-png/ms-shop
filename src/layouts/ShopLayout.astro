@@ -8,20 +8,130 @@ import allTitle from '../assets/titles/all.png';
 import sofubiTitle from '../assets/titles/sofubi.png';
 import goodsTitle from '../assets/titles/goods.png';
 import TitleImage from '../components/TitleImage.astro';
-import { categories, home, shop } from '../data/shop';
+import { categories, home, mapLink, phoneLink, products, shop } from '../data/shop';
 import 'lenis/dist/lenis.css';
 import '../styles/shop.css';
 
 interface Props {
   title: string;
   description: string;
+  product?: (typeof products)[number];
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
-const [favicon, backdrop] = await Promise.all([
+const { title, description, product, noindex = false } = Astro.props;
+const rootUrl = new URL(home, Astro.site);
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), rootUrl).href;
+const socialSource = product?.image ?? originalPhoto;
+const socialWidth = Math.min(1200, socialSource.width);
+const socialHeight = Math.round(socialWidth * socialSource.height / socialSource.width);
+const [favicon, backdrop, socialImage] = await Promise.all([
   getImage({ src: originalPhoto, width: 64, height: 64, format: 'png' }),
   getImage({ src: shopPhoto, width: 1440, format: 'webp', quality: 72 }),
+  getImage({ src: socialSource, width: socialWidth, format: 'jpg', quality: 85 }),
 ]);
+const socialUrl = new URL(socialImage.src, rootUrl).href;
+const socialAlt = product?.alt ?? 'ピンクのデコちゃんとクマちゃん';
+const storeId = `${rootUrl.href}#store`;
+const websiteId = `${rootUrl.href}#website`;
+const productId = `${canonical}#product`;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Store',
+      '@id': storeId,
+      name: shop.name,
+      url: rootUrl.href,
+      description: shop.description,
+      telephone: phoneLink.replace('tel:', ''),
+      image: new URL(originalPhoto.src, rootUrl).href,
+      logo: new URL(wordmark.src, rootUrl).href,
+      sameAs: [shop.line],
+      hasMap: mapLink,
+      address: {
+        '@type': 'PostalAddress',
+        postalCode: shop.postcode,
+        addressRegion: '東京都',
+        addressLocality: '中央区',
+        streetAddress: '日本橋3丁目5−12 吉野ビル 3階',
+        addressCountry: 'JP',
+      },
+      openingHoursSpecification: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: shop.hours.regularDays.map(({ dayOfWeek }) => `https://schema.org/${dayOfWeek}`),
+        opens: shop.hours.opens,
+        closes: shop.hours.closes,
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: rootUrl.href,
+      name: shop.name,
+      inLanguage: 'ja-JP',
+      publisher: { '@id': storeId },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: 'ja-JP',
+      isPartOf: { '@id': websiteId },
+      mainEntity: { '@id': product ? productId : storeId },
+      ...(product ? { breadcrumb: { '@id': `${canonical}#breadcrumb` } } : {}),
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: socialUrl,
+        width: socialWidth,
+        height: socialHeight,
+      },
+    },
+    ...(product ? [
+      {
+        '@type': 'Product',
+        '@id': productId,
+        name: product.name,
+        url: canonical,
+        image: socialUrl,
+        description: product.details.join('\n\n'),
+        category: categories.find(({ id }) => id === product.category)?.title,
+        ...(product.original ? { brand: { '@type': 'Brand', name: shop.name } } : {}),
+        offers: {
+          '@type': 'Offer',
+          url: canonical,
+          priceCurrency: 'JPY',
+          price: product.price.replace(/[^0-9]/g, ''),
+          seller: { '@id': storeId },
+        },
+        mainEntityOfPage: { '@id': `${canonical}#webpage` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonical}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '商品一覧', item: rootUrl.href },
+          { '@type': 'ListItem', position: 2, name: product.name, item: canonical },
+        ],
+      },
+    ] : [
+      {
+        '@type': 'ItemList',
+        '@id': `${rootUrl.href}#lineup`,
+        name: '商品一覧',
+        numberOfItems: products.length,
+        itemListElement: products.map((item, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: item.name,
+          url: new URL(`items/${item.slug}/`, rootUrl).href,
+        })),
+      },
+    ]),
+  ],
+};
 const categoryTitles = { sofubi: sofubiTitle, goods: goodsTitle };
 ---
 
@@ -31,11 +141,29 @@ const categoryTitles = { sofubi: sofubiTitle, goods: goodsTitle };
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="sitemap" type="application/xml" href={new URL('sitemap.xml', rootUrl).href} />
     <meta name="theme-color" content="#f3e5cb" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={shop.name} />
+    <meta property="og:image" content={socialUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={socialWidth} />
+    <meta property="og:image:height" content={socialHeight} />
+    <meta property="og:image:alt" content={socialAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialUrl} />
+    <meta name="twitter:image:alt" content={socialAlt} />
+    {!noindex && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')}></script>
+    )}
     <link rel="icon" type="image/png" href={favicon.src} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

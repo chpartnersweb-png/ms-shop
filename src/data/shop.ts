@@ -6,6 +6,7 @@ import pouchPhoto from '../assets/products/nathalie-pouch.jpg';
 
 export const shop = {
   name: 'エムズショップ',
+  description: '東京・日本橋のソフビ人形と雑貨のお店、エムズショップ。昭和のセルロイド人形を復刻したオリジナルのデコちゃん・クマちゃんをはじめ、チャーミーちゃん、ナタリー・レテの雑貨をご紹介。日本橋駅徒歩4分、東京駅徒歩8分。商品や在庫はLINE・お電話でご相談ください。',
   phone: '03-6225-2383',
   postcode: '103-0027',
   street: '東京都中央区日本橋3丁目5−12',

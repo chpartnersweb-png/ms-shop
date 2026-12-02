@@ -1,0 +1,14 @@
+---
+import ShopLayout from '../layouts/ShopLayout.astro';
+import { home, shop } from '../data/shop';
+---
+
+<ShopLayout title={`ページが見つかりません｜${shop.name}`} description="お探しのページが見つかりませんでした。商品一覧からご覧ください。" noindex>
+  <div class="container product-page">
+    <div class="detail-info">
+      <h1>ページが見つかりません</h1>
+      <p>ページが移動したか、URLが変更された可能性があります。商品一覧からお探しください。</p>
+      <a class="action action-primary return-link" href={`${home}#lineup`}>商品一覧へ戻る</a>
+    </div>
+  </div>
+</ShopLayout>
