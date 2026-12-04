@@ -8,7 +8,7 @@ import winterPhoto from '../assets/21CB5964-CDE8-4449-835B-5F84416F4370.jpg';
 import originalPhoto from '../assets/3F6088D5-DF64-4D4A-868E-0C4E063AD22A.jpg';
 import heroPaper from '../assets/hero/hero-paper.webp';
 import heroDeco from '../assets/hero/hero-deco-cutout.webp';
-import heroKuma from '../assets/hero/hero-kuma-cutout.webp';
+import heroKuma from '../assets/hero/hero-kuma-blue-ribbon.png';
 import greenCostumePhoto from '../assets/46915D51-07BA-4FAA-99DC-0CE88F183C88.jpg';
 import summerPhoto from '../assets/4AECA2A1-6696-42F1-A92D-7AD84F82837C.jpg';
 import shopPhoto from '../assets/975ECC8C-E323-4898-A7B6-A1D6A7274844.jpg';
@@ -20,7 +20,7 @@ import shelfPhoto from '../assets/IMG_3853.png';
 import rabbitsPhoto from '../assets/IMG_3862.png';
 import collectionPhoto from '../assets/IMG_3863.png';
 import kumaCatalogPhoto from '../assets/products/kuma-catalog.webp';
-import charmyCatalogPhoto from '../assets/products/charmy-catalog.webp';
+import charmyGalleryPhoto from '../assets/products/charmy.jpg';
 import featureTitle from '../assets/titles/feature-geometric.png';
 import featureLocation from '../assets/titles/feature-location.png';
 import catalogTitle from '../assets/titles/catalog.png';
@@ -35,11 +35,11 @@ import SocialLinks from '../components/SocialLinks.astro';
 
 const catalogPhotos = new Map([
   ['kuma', kumaCatalogPhoto],
-  ['charmy', charmyCatalogPhoto],
 ]);
 
 const gallery = [
   { image: originalPhoto, alt: '手を広げるピンクのデコちゃんと、リボンをつけたクマちゃん' },
+  { image: charmyGalleryPhoto, alt: '帽子や襟、リボンの配色が異なる柿色のチャーミーちゃん2体' },
   { image: summerPhoto, alt: '砂浜に並ぶ、夏の装いをした4体の人形' },
   { image: winterPhoto, alt: '雪景色に並ぶ、白い毛足の衣装を着た人形たち' },
   { image: darumaPhoto, alt: '赤やピンクの丸い人形が並ぶ様子' },
@@ -92,7 +92,7 @@ const description = shop.description;
       <Image
         class="feature-doll feature-kuma"
         src={heroKuma}
-        alt="首元にリボンをつけたピンクのクマちゃん"
+        alt="首元に水色のリボンをつけたピンクのクマちゃん"
         widths={[240, 400, 600, 900, 1122]}
         sizes="(max-aspect-ratio: 1/1) 35vw, 22vw"
         loading="eager"

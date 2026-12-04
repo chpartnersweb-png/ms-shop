@@ -1,7 +1,7 @@
 import decoPhoto from '../assets/products/deco.jpg';
 import chibiDecoPhoto from '../assets/products/chibi-deco.jpg';
 import kumaPhoto from '../assets/products/kuma.jpg';
-import charmyPhoto from '../assets/products/charmy.jpg';
+import charmyPhoto from '../assets/products/charmy-white-catalog.png';
 import pouchPhoto from '../assets/products/nathalie-pouch.jpg';
 
 export const shop = {
@@ -99,13 +99,13 @@ export const products = [
     category: 'sofubi',
     price: '3,850円',
     image: charmyPhoto,
-    alt: '帽子の形が異なる柿色のチャーミーちゃん',
-    description: 'ぱっちりした瞳とほほえみが愛らしいソフビ人形「チャーミーちゃん」。頭から足元までつながる衣装と、細かな模様やリボンの造形が目を引きます。',
+    alt: '白いボディに赤と緑の襟やリボンを合わせた2体のチャーミーちゃん',
+    description: '大きな瞳とくるんとした前髪が愛らしいソフビ人形「チャーミーちゃん」。白いボディに赤や緑の襟とリボンが映え、帽子の形の違いも楽しめます。',
     original: false,
-    introduction: '細かなおめかしまで、眺めたくなる。',
+    introduction: '白い装いに、赤と緑のアクセント。',
     details: [
-      'ぱっちりした瞳と、にっこりほほえむ口元が愛らしいソフビ人形です。頭から足元までつながる衣装には、編み目のような細かな模様や襟、胸元のリボンが表現され、近くで見る楽しさがあります。',
-      '写真は、あたたかな柿色の衣装をまとったチャーミーちゃん。丸い耳のような形や、ぽんぽんの付いた帽子など、頭まわりの造形にも注目です。レトロな雑貨と一緒に飾ると、表情や衣装の可愛らしさが引き立ちます。',
+      '大きな瞳と長いまつげ、くるんとした前髪、小さな赤い口元が愛らしい「チャーミーちゃん」。白いボディにはニットの編み目を思わせる模様が表現され、胸元のリボンや丸みのある手足まで、細かな造形を楽しめるソフビ人形です。',
+      '写真は、赤と緑をそれぞれアクセントにした2体。左の子は頭の上に丸い飾りの付いた帽子、右の子は丸い耳のような形の帽子をかぶっています。帽子の縁や襟、リボンの色の違いが、白い装いにそれぞれの可愛らしさを添えています。',
     ],
   },
   {
